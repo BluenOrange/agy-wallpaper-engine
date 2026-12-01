@@ -1,0 +1,13 @@
+{
+  "name": "agy-wallpaper-engine",
+  "displayName": "壁纸引擎",
+  "description": "将本机 Wallpaper Engine 场景、网页、视频与图片壁纸带入 Antigravity，配备内置 WebWallGL 实时渲染器、液态玻璃主题与 Gemini 拉绳吉祥物仓库。",
+  "version": "1.0.0",
+  "logo": "assets/logo.jpg",
+  "author": "Ported from elysia395/dsh-wallpaper-engine",
+  "suggestedPrompts": [
+    "帮我检查壁纸引擎插件与守护进程状态",
+    "打开壁纸引擎设置或切换拉绳吉祥物",
+    "重新扫描本机 Steam Wallpaper Engine 壁纸库"
+  ]
+}

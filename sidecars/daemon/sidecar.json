@@ -1,0 +1,10 @@
+{
+  "command": "node",
+  "args": [
+    "main.mjs"
+  ],
+  "restart_policy": "always",
+  "display_name": "AGY Wallpaper Engine Daemon",
+  "description": "Local Wallpaper Engine media server, WebWallGL host, and zero-ASAR CDP UI injector for Antigravity.",
+  "has_web_ui": false
+}

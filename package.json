@@ -1,0 +1,21 @@
+{
+  "name": "agy-wallpaper-engine",
+  "version": "1.0.0",
+  "description": "Local Wallpaper Engine backgrounds, WebWallGL real-time scene/web renderer, liquid glass UI, and hanging mascot drawer for Antigravity.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "webwallgl": "^3.1.1"
+  },
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "install:plugin": "node tools/install-plugin.cjs --install",
+    "status": "node tools/install-plugin.cjs --status",
+    "uninstall:plugin": "node tools/install-plugin.cjs --uninstall",
+    "daemon": "node sidecars/daemon/main.mjs",
+    "test": "node test/smoke.mjs"
+  },
+  "license": "MIT"
+}
