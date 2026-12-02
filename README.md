@@ -19,24 +19,71 @@
 
 ## 环境要求
 
-- **Node.js `>= 22.0.0`**（用于运行守护进程、构建与安装脚本；内置 `vendor/webwallgl` 运行时产物，安装无需额外联网拉取依赖）
-- **Antigravity 桌面客户端**（需开启/存在 CDP `DevToolsActivePort` 以便守护进程实时挂载）
-- **Steam Wallpaper Engine**（可选；用于自动扫描本地创意工坊与预设壁纸，也支持直接上传本地图片/视频）
+- **Node.js `>= 22.0.0`**：用于运行守护进程、构建与安装脚本（已内置 `vendor/webwallgl/` 运行时产物，安装无需额外联网拉取依赖）。
+- **Antigravity (AGY) 桌面客户端**：需开启本地 CDP 调试端口（存在 `DevToolsActivePort` 文件）以便守护进程实时挂载。
+  - Windows：`%APPDATA%\Antigravity\DevToolsActivePort` 或 `%LOCALAPPDATA%\Antigravity\DevToolsActivePort`
+  - macOS：`~/Library/Application Support/Antigravity/DevToolsActivePort`
+  - Linux：`~/.config/Antigravity/DevToolsActivePort`
+- **Steam Wallpaper Engine**（可选）：用于自动扫描本机创意工坊与预设壁纸；未安装也可直接使用内置默认壁纸或上传本地图片/视频。
 
-## 安装与常用命令
+## 安装到 Antigravity (AGY) 的步骤
+
+### 1. 获取源码并安装插件
+
+打开终端（Windows PowerShell / macOS / Linux），依次执行：
 
 ```powershell
+# 1) 克隆本仓库到本地工作目录
 git clone https://github.com/BluenOrange/agy-wallpaper-engine.git
 cd agy-wallpaper-engine
 
-# 构建客户端 bundle（生成 dist/client-bundle.js）
+# 2) 构建客户端注入脚本（生成 dist/client-bundle.js）
 npm run build
 
-# 部署插件到 ~/.gemini/config/plugins/agy-wallpaper-engine 并启动守护进程
+# 3) 部署到 Antigravity 全局插件目录并启动守护进程
 npm run install:plugin
+```
 
-# 检查插件安装与守护进程健康状态
+`npm run install:plugin` 会自动完成以下操作：
+- 将插件文件部署到 Antigravity 全局插件目录：
+  - **Windows**：`%USERPROFILE%\.gemini\config\plugins\agy-wallpaper-engine`
+  - **macOS / Linux**：`~/.gemini/config/plugins/agy-wallpaper-engine`
+- 在后台启动守护进程（`sidecars/daemon/main.mjs`），并在 `~/.gemini/antigravity/sidecar_data/agy-wallpaper-engine` 初始化用户配置与上传目录（零 `app.asar` 修改）。
+
+### 2. 验证安装与守护进程状态
+
+```powershell
 npm run status
+```
+
+确认返回的 JSON 结果中满足：
+- `"installed": true`
+- `"daemonAlive": true`
+- `"health": { "ok": true, ... }`
+
+### 3. 在 Antigravity 中开启 / 确认调试端口（关键）
+
+由于本插件采用**零 `app.asar` 侵入**方案，守护进程会每 `2.5` 秒自动读取 `DevToolsActivePort` 并通过 CDP 将界面挂载到 Antigravity 窗口：
+
+- **情况 A（已存在 `DevToolsActivePort`）**：如果你已经开启调试端口（或配合其他自带 `--remote-debugging-port=0` 维护的插件一起使用），安装完成后无需重启，客户端右上角会自动出现 **Gemini 拉绳吉祥物**，且 Antigravity 的 **插件管理 (Plugins)** 中会显示 **「壁纸引擎」**。
+- **情况 B（未出现壁纸/吉祥物，且客户端未开启调试端口）**：请完全退出 Antigravity，并在启动时附加 `--remote-debugging-port=0` 参数重新打开：
+  - **Windows**：右键 Antigravity 快捷方式 → **属性** → 在「目标」末尾加一个空格和 `--remote-debugging-port=0` 后启动。
+  - **macOS**：终端执行 `open -a "/Applications/Antigravity.app" --args --remote-debugging-port=0`。
+
+### 4. 让 Antigravity AI 助手代装（可选）
+
+也可以直接在 Antigravity 对话框中把本仓库地址 `https://github.com/BluenOrange/agy-wallpaper-engine` 发给 AI，让它帮你克隆仓库并依次执行 `npm run build`、`npm run install:plugin` 和 `npm run status`。
+
+## 常用维护命令
+
+```powershell
+# 查看插件与守护进程健康状态
+npm run status
+
+# 拉取更新后重新构建并热同步覆盖安装（自动重启守护进程）
+git pull
+npm run build
+npm run install:plugin
 
 # 运行回归冒烟测试（需本地存在 Steam Wallpaper Engine 壁纸用于完整库存校验）
 npm test
@@ -52,6 +99,10 @@ npm run uninstall:plugin
 
 - 点击客户端右上角 **拉绳吉祥物** 展开右侧壁纸仓库抽屉，或点击 **完整设置** 进入 6 页签设置中心。
 - 按 `Alt+Shift+W` 随时呼出/关闭壁纸引擎设置窗口，或在 Antigravity 原生设置侧栏点击 **壁纸引擎**。
+
+## 更新日志 (Changelog)
+
+- **2026-12-01**：修复聊天栏底部出现黑底渐变遮罩的问题（隐去对话容器底部的 `pointer-events-none` 渐变层，并将玻璃模糊与边框精准作用于 `.surface-composer`，使 `[data-testid="agent-input-box"]` 与 `.surface-composer-card` 保持透明）。
 
 ## 目录结构
 

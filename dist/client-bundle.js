@@ -308,9 +308,12 @@ html[data-agy-we-active="1"]:not([data-agy-we-hole="1"]):not(#agy-we-none) [data
   border: none !important;
   box-shadow: none !important;
 }
-html[data-agy-we-active="1"]:not([data-agy-we-hole="1"]) [data-testid="conversation-view"]::before {
+html[data-agy-we-active="1"]:not([data-agy-we-hole="1"]):not(#agy-we-none) [data-testid="conversation-view"]::before,
+html[data-agy-we-active="1"]:not([data-agy-we-hole="1"]):not(#agy-we-none) :is([data-testid="conversation-view"], [data-side-panel-body]) div.pointer-events-none[class*="bottom-0"]:not([data-testid="conversation-navigator"]):not([class*="inset-y-0"]):not([class*="top-0"]) {
   display: none !important;
-  background: none !important;
+  background: transparent !important;
+  background-image: none !important;
+  opacity: 0 !important;
 }
 html[data-agy-we-active="1"]:not([data-agy-we-hole="1"]) #ag-prism-wallpaper-root {
   display: none !important;
@@ -411,12 +414,24 @@ html[data-agy-we-glass="1"][data-agy-we-chat="1"] :is([data-testid="user-message
   border: 1px solid var(--agy-we-border-col) !important;
   box-shadow: inset 0 1px 0 var(--agy-we-sheen-col) !important;
 }
-html[data-agy-we-glass="1"][data-agy-we-composer="1"] [data-testid="agent-input-box"] {
+html[data-agy-we-glass="1"][data-agy-we-composer="1"]:not(#agy-we-none) [data-testid="agent-input-box"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+html[data-agy-we-glass="1"][data-agy-we-composer="1"]:not(#agy-we-none) [data-testid="agent-input-box"] .surface-composer {
   background: var(--agy-we-surface-dark) !important;
+  background-color: var(--agy-we-surface-dark) !important;
   backdrop-filter: blur(var(--agy-we-blur, 12px)) saturate(145%) !important;
   -webkit-backdrop-filter: blur(var(--agy-we-blur, 12px)) saturate(145%) !important;
-  border-color: var(--agy-we-border-col) !important;
+  border: 1px solid var(--agy-we-border-col) !important;
   box-shadow: inset 0 1px 0 var(--agy-we-sheen-col), 0 8px 28px rgba(0, 0, 0, 0.24) !important;
+}
+html[data-agy-we-glass="1"][data-agy-we-composer="1"]:not(#agy-we-none) [data-testid="agent-input-box"] .surface-composer-card {
+  background: transparent !important;
+  background-color: transparent !important;
 }
 html[data-agy-we-glass="1"] [role="dialog"],
 html[data-agy-we-glass="1"] [data-testid="overview-panel"] {
